@@ -2,15 +2,15 @@
 name: design-duo
 description: "Two-agent design pipeline. design-researcher gathers competitive UI/UX patterns; design-principal synthesizes research into engineering-ready specs and self-contained HTML mockups. Both agents discover the host project's design system at runtime — no per-project editing required."
 source: original
-platforms: [hermes]
-install: ./install.sh
+platforms: [hermes, codex]
+install: "./install.sh (Hermes) | ./install-codex.sh (Codex)"
 ---
 
 # Agent Design Duo
 
 A two-agent design flow that grounds design direction in competitor research, then hands engineering-ready specs and a self-contained HTML mockup. Each agent discovers the host project's design system at runtime — no per-project editing required.
 
-> **Source-of-truth lives here.** To make changes, edit files in this directory and re-run `./install.sh`. The runtime copy at `~/.hermes/skills/design-duo/` is generated; do not hand-edit it.
+> **Source-of-truth lives here.** To make changes, edit files in this directory and re-run the installer for your runtime. Runtime copies are generated; do not hand-edit them.
 
 ## What it does
 
@@ -40,13 +40,19 @@ Both agents discover `DESIGN.md`, the component library, and product context fro
 
 ## Install
 
+Hermes:
+
 ```bash
 ./install.sh
 ```
 
-Deploys to `~/.hermes/skills/design-duo/`. The runtime Hermes loads this from.
+Codex:
 
-To add Cursor / Claude Code / Codex support later, edit `install.sh` and uncomment the relevant platform block at the bottom.
+```bash
+./install-codex.sh
+```
+
+The Codex installer deploys the skill to `${CODEX_HOME:-~/.codex}/skills/design-duo/` and installs the `design-researcher` and `design-principal` custom-agent adapters in `${CODEX_HOME:-~/.codex}/agents/`.
 
 ## Use
 
@@ -55,6 +61,8 @@ In Hermes:
 ```
 /design-duo <your feature or pattern question>
 ```
+
+In Codex, invoke the `design-duo` skill with your question. It dispatches the two installed custom agents sequentially.
 
 Examples:
 - `/design-duo account type selection patterns`
@@ -76,6 +84,8 @@ design-duo/
 ├── assets/
 │   └── gallery-template.html      # visual reference gallery base
 ├── install.sh                     # deploys to runtime
+├── install-codex.sh               # deploys the skill and Codex agent adapters
+├── platforms/codex/agents/        # Codex custom-agent TOML adapters
 └── README.md                      # this file
 ```
 

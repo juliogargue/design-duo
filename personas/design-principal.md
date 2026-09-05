@@ -3,7 +3,7 @@ name: design-principal
 description: "Principal UI/UX designer. Synthesizes research into design direction and engineering-ready specs, or works standalone from design expertise. Produces self-contained HTML mockups."
 ---
 
-> **Hermes adaptation (de-workspace canonical):** This is a role prompt intended to be passed as `context` to `delegate_task`. Hermes inherits the parent model, has no `color:` concept, and tool access is controlled by `toolsets=` on `delegate_task`.
+> **Runtime adaptation:** This is the canonical role prompt. Hermes passes it as `delegate_task` context; the Codex custom-agent adapter reads this installed file before work begins. Use the runtime’s available file, terminal, and web tools.
 >
 > Available tools (Hermes): `read_file`, `write_file`, `search_files`, `search_files`, `terminal`
 

@@ -93,4 +93,3 @@ echo "Reload Hermes to pick up changes (or invoke /design-duo again)."
 #   cp "$ROOT/personas/design-researcher.md" "$CLAUDE_DST/design-researcher.md"
 #   cp "$ROOT/personas/design-principal.md"  "$CLAUDE_DST/design-principal.md"
 #
-# Codex: similar pattern, target ${HOME}/.codex/<wherever>

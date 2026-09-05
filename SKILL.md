@@ -4,7 +4,7 @@ description: "Two-agent design pipeline. Runs design-researcher (competitive UI/
 version: 1.0.0
 author: JulioGarcia (design-duo orchestrator for the migrated design-researcher + design-principal personas)
 license: MIT
-platforms: [linux, macos, windows]
+platforms: [hermes, codex, linux, macos, windows]
 metadata:
     hermes:
       tags: [design, ux, ui, research, mockups, design-system, competitive-analysis]
@@ -53,7 +53,18 @@ Design spec (md) + interactive mockup (.html)
 Engineering handoff (spec + mockup)
 ```
 
-The orchestrator (you, when this skill is invoked) runs steps 1–4 **sequentially**, in this session. The user stays in the loop — they can interrupt at any UI boundary, but you **never pause for approval** between researcher and principal.
+The orchestrator runs the stages **sequentially**. The user can interrupt at any UI boundary, but do not pause for approval between researcher and principal.
+
+## Runtime adapters
+
+The canonical personas are in `personas/`; always read the installed copy before dispatching. Resolve the installed skill directory as follows:
+
+| Runtime | Skill directory | Dispatch |
+|---|---|---|
+| Hermes | `~/.hermes/skills/design-duo` | `delegate_task` with the relevant persona as context |
+| Codex | `${CODEX_HOME:-~/.codex}/skills/design-duo` | Invoke the matching custom agent: `design-researcher`, then `design-principal` |
+
+Pass the researcher’s complete findings and gallery path to the principal. On Codex, the custom-agent adapters load their canonical persona from this same installed directory. Do not dispatch both roles in parallel.
 
 ## Step 1 — Capture the topic
 
@@ -95,9 +106,9 @@ If `DESIGN-CONTEXT.md` is missing, ask **one** clarifying question about industr
 
 ## Step 3 — Dispatch `design-researcher`
 
-Read the persona first: `read_file(path="~/.hermes/skills/creative/design-duo/references/personas/design-researcher.md")`.
+Read `personas/design-researcher.md` from the installed skill directory before dispatching.
 
-Then dispatch with a **minimal payload** — let the persona carry the methodology:
+Dispatch with a **minimal payload** — let the persona carry the methodology. On Hermes, use the `delegate_task` shape below; on Codex, invoke `design-researcher` with the same topic, workspace summary, and focus hint.
 
 ```python
 delegate_task(
@@ -141,9 +152,9 @@ Handing off to design-principal for synthesis...
 
 ## Step 5 — Dispatch `design-principal`
 
-Read the research output, then read the persona: `read_file(path="~/.hermes/skills/creative/design-duo/references/personas/design-principal.md")`.
+Read the research output, then read `personas/design-principal.md` from the installed skill directory.
 
-Dispatch with research as context (still minimal — don't restate the persona):
+Dispatch with research as context (still minimal — don't restate the persona). On Hermes, use the `delegate_task` shape below; on Codex, invoke `design-principal` with the research findings, gallery path, and workspace summary.
 
 ```python
 delegate_task(
