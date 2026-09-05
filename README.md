@@ -2,8 +2,8 @@
 name: design-duo
 description: "Two-agent design pipeline. design-researcher gathers competitive UI/UX patterns; design-principal synthesizes research into engineering-ready specs and self-contained HTML mockups. Both agents discover the host project's design system at runtime — no per-project editing required."
 source: original
-platforms: [hermes, codex]
-install: "./install.sh (Hermes) | ./install-codex.sh (Codex)"
+platforms: [hermes, codex, claude-code]
+install: "./install.sh (Hermes) | ./install-codex.sh (Codex) | ./install-claude.sh (Claude Code)"
 ---
 
 # Agent Design Duo
@@ -54,6 +54,14 @@ Codex:
 
 The Codex installer deploys the skill to `${CODEX_HOME:-~/.codex}/skills/design-duo/` and installs the `design-researcher` and `design-principal` custom-agent adapters in `${CODEX_HOME:-~/.codex}/agents/`.
 
+Claude Code:
+
+```bash
+./install-claude.sh
+```
+
+The Claude Code installer deploys the skill to `~/.claude/skills/design-duo/` and installs the `design-researcher` and `design-principal` subagents in `~/.claude/agents/`. The canonical personas double as the agent definitions, so no adapters are needed.
+
 ## Use
 
 In Hermes:
@@ -63,6 +71,8 @@ In Hermes:
 ```
 
 In Codex, invoke the `design-duo` skill with your question. It dispatches the two installed custom agents sequentially.
+
+In Claude Code, run `/design-duo <your feature or pattern question>` (same as Hermes). The orchestrator dispatches the two installed subagents sequentially. You can also invoke either subagent directly by asking for `design-researcher` or `design-principal`.
 
 Examples:
 - `/design-duo account type selection patterns`
@@ -83,8 +93,9 @@ design-duo/
 │   └── DESIGN-CONTEXT.md          # optional product context file
 ├── assets/
 │   └── gallery-template.html      # visual reference gallery base
-├── install.sh                     # deploys to runtime
+├── install.sh                     # deploys to Hermes runtime
 ├── install-codex.sh               # deploys the skill and Codex agent adapters
+├── install-claude.sh              # deploys the skill and Claude Code subagents
 ├── platforms/codex/agents/        # Codex custom-agent TOML adapters
 └── README.md                      # this file
 ```
