@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Install Agent Design Duo canonical content to runtime locations.
+# Install Agent Design Duo to Hermes runtime.
 # Source of truth: this directory (final/design-duo/).
 # Edit files here, then re-run this script. Never hand-edit runtime copies.
 #
 # Usage:
-#   ./install.sh              # install for the current platform (Hermes today)
-#   ./install.sh --help       # show help
+#   ./install-hermes.sh              Install to Hermes (~/.hermes/skills/design-duo/)
+#   ./install-hermes.sh --help       Show help
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
@@ -13,18 +13,19 @@ HERMES_DST="${HOME}/.hermes/skills/design-duo"
 
 usage() {
   cat <<EOF
-Agent Design Duo installer
+Agent Design Duo — Hermes installer
 
 Usage:
-  ./install.sh              Install to Hermes runtime (~/.hermes/skills/design-duo/)
-  ./install.sh --help       Show this help
+  ./install-hermes.sh              Install to Hermes runtime (~/.hermes/skills/design-duo/)
+  ./install-hermes.sh --help       Show this help
 
 This script deploys this directory's content as the runtime source of truth.
 Edits to personas/, templates/, or assets/ in final/design-duo/ take effect
-on the next run of install.sh. Do not edit runtime copies directly.
+on the next run of install-hermes.sh. Do not edit runtime copies directly.
 
-Future platforms (Cursor, Claude Code, Codex) can be added by extending this
-script — see TODOs below.
+Platform-specific siblings:
+  install-claude.sh                Deploy to ~/.claude/skills/design-duo/
+  install-codex.sh                 Deploy to ~/.codex/skills/design-duo/
 EOF
 }
 
