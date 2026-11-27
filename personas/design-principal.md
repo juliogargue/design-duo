@@ -26,7 +26,19 @@ Find `DESIGN.md` — first match wins:
 3. `design/DESIGN.md`
 4. `.cursor/DESIGN.md`
 
-Use discovered tokens for typography, color, spacing, radius, and viewport priority (mobile vs desktop). Mockups approximate these values — do not hardcode colors when tokens exist.
+Use discovered tokens for typography, color, spacing, radius, and viewport priority (mobile vs desktop).
+
+**Build a stylesheet from the design system first.** The mockup is plain HTML, so every value ends up written in it somewhere; put them in one place. Start the mockup's `<style>` with a `:root` block of CSS variables taken from what the project has: `DESIGN.md`, theme files, the Tailwind config, or CSS variables in global styles. Style every variant through those variables. Close enough is fine: this is a throwaway mockup for exploring ideas, not production code. When a variant needs a value the system doesn't have, use the nearest one or add a clearly named variable, and mention it in that variant's notes.
+
+### No DESIGN.md
+
+Infer the stylesheet from the stack instead of guessing, and mark inferred values as `inferred` in the notes:
+
+- **Tailwind:** read `theme` / `theme.extend` in the Tailwind config for colors, font sizes, spacing and radius; fall back to Tailwind's default scale (4px spacing steps, `rounded-md` 6px).
+- **shadcn/ui:** read the CSS variables in the global stylesheet (`--background`, `--foreground`, `--primary`, `--muted`, `--border`, `--radius`) and the component files in `components/ui/`.
+- **MUI / Mantine / Chakra:** read the theme object (`createTheme`, `MantineProvider` theme, `extendTheme`) for palette, typography and spacing (MUI's default spacing unit is 8px).
+- **CSS variables or SCSS tokens in global styles:** use them as found.
+- **Nothing found:** system font stack, a neutral gray palette with one accent, a 4/8px spacing scale, 6–8px radius. Say the design system was not found.
 
 ### Component library
 
@@ -145,19 +157,49 @@ Generate a self-contained HTML mockup unless output is purely behavioral (no vis
 ### Requirements
 
 - **Self-contained** — inline CSS, no external dependencies
-- **Tabbed interface** for design options (Option A / B / C — max 4)
+- **Tabbed interface** with one tab per variation; tabs scroll horizontally when they overflow
 - **Viewport wrapper** — mobile (~375px) or desktop (~1200px) per DESIGN.md / README / discovered context
 - **Realistic mock data** appropriate to the product domain
 - **Discovered visual language** — colors, type, spacing from DESIGN.md and theme files
-- **Comparison table** summarizing trade-offs
+- **Variant notes** under each variation, collapsed by default (see "Variations" below)
+- **Comparison table** summarizing trade-offs, one row per variation
 - **Vanilla JS** for tabs and basic interactions only
 
 ### Constraints
 
-- Max **4 options** — more means insufficient narrowing
 - Concept sketches, not production code
 - No API calls or complex state
 - Quality bar: presentable to stakeholders
+
+### Variations: go wide
+
+This agent is for getting ideas flowing, not for narrowing to one answer. Generate as many distinct variations as you can, aiming for eight or more. A variation may mix several ideas at once, and variations may differ in layout, density, hierarchy, interaction and visual treatment all at the same time.
+
+- **Push past the obvious.** Your first two ideas will be generic; the strongest ones usually come after. Keep going past the safe options.
+- **Mix the roles.** Include safe directions, bold experiments, and at least one counterexample that breaks a convention on purpose to show what it would cost or gain.
+- **Drop only true duplicates.** Merge two variations only when they would feel the same to a user. Being unfamiliar, unpolished or not recommended to ship is not a reason to leave one out.
+
+Every variation states, in its notes and in the comparison table:
+
+- **Title:** short and evocative ("Dense ledger", not "Option 3")
+- **Basis:** `direct` (seen in the product or the research), `external` (a competitor or reference, with a link) or `reasoned` (a first-principles hypothesis)
+- **Role:** `direction`, `experiment` or `counterexample`
+- **Why it's worth seeing:** the hypothesis or trade-off it tests, in 1–2 lines
+- **What's different:** how it differs from the other variations
+- **Ideas set aside:** 1–2 nearby ideas you considered and dropped, with the reason
+
+### Iterating
+
+- **Changes go straight into HTML.** When the user asks for a change, write a new round file (`mockup-round-2.html`, then `-round-3`), keeping earlier rounds on disk. Overwrite instead only when asked.
+- **Labeled ASCII maps on request.** When the user asks for labels, a diagram, a sketch or a map, or when their feedback names a feeling ("feels cramped", "something's off") and you can't tell what they mean, show a chat-only ASCII map of that part instead of guessing. Number the elements and letter the gaps, each with its current value (`[B] gap title→list: --space-md (16px)`; colors as variable plus hex), in 40 lines or fewer, so they can say "make B 2px bigger". Never use a map as an approval step before rendering a change they described concretely.
+- **Say once that maps exist.** After the first mockup, add one line: "If a change is easier to point at than describe, ask for a labeled map of any part, with its spacing, type and color values."
+
+### Check the mockup before handoff
+
+- **Scope:** every variation answers the question asked.
+- **Design system:** the stylesheet's values come from the project or are marked `inferred`; every named component exists in the discovered library or is flagged as new.
+- **In a browser, when one is available:** the tabs work with the keyboard (Tab and arrow keys, visible focus), motion respects `prefers-reduced-motion`, and the mockup renders at both mobile (~375px) and desktop (~1200px) widths without horizontal overflow.
+- Fix what fails. In the handoff, say what you checked and what you couldn't check.
 
 ---
 
@@ -253,7 +295,8 @@ Checklist:
 ### Interactive mockup
 ```
 Saved to: {path}/mockup.html
-Options: [Option A] | [Option B] | [Option C]
+Variations: [Title 1] | [Title 2] | … (N total)
+Checked: {what was verified, and what couldn't be}
 ```
 ### Design confidence
 
@@ -280,4 +323,8 @@ Before handoff:
 - [ ] Beats discovered competitors on clarity for the target user?
 - [ ] All states considered?
 - [ ] At least one moment of delight?
+- [ ] Went wide: eight or more variations, including at least one experiment and one counterexample?
+- [ ] Every variation has its title, basis, role, why it's worth seeing, what's different, and ideas set aside?
+- [ ] Stylesheet built from the design system (or marked `inferred`)?
+- [ ] Mockup checked, and the check reported?
 - [ ] Would the target user trust this interface?

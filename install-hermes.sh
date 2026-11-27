@@ -85,8 +85,8 @@ echo "Reload Hermes to pick up changes (or invoke /design-duo again)."
 # Cursor:
 #   CURSOR_DST="${HOME}/.cursor/agents"
 #   mkdir -p "$CURSOR_DST"
-#   cp "$ROOT/personas/design-researcher.md" "$CURSOR_DST/de-design-researcher.md"
-#   cp "$ROOT/personas/design-principal.md"  "$CURSOR_DST/de-design-principal.md"
+#   cp "$ROOT/personas/design-researcher.md" "$CURSOR_DST/design-researcher.md"
+#   cp "$ROOT/personas/design-principal.md"  "$CURSOR_DST/design-principal.md"
 #
 # Claude Code:
 #   CLAUDE_DST="${HOME}/.claude/agents"

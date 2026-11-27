@@ -8,7 +8,6 @@ platforms: [hermes, codex, linux, macos, windows]
 metadata:
     hermes:
       tags: [design, ux, ui, research, mockups, design-system, competitive-analysis]
-      related_skills: [de-craft, de-ideate, de-plan, de-brainstorm]
 ---
 
 # Design Duo — research-then-synthesize pipeline
@@ -24,7 +23,7 @@ A two-agent design flow that grounds design direction in competitor research, th
 - When design handoff must reference **your** components and tokens, not an invented design system
 - When you want visual artifacts (research gallery + mockup) alongside written specs
 
-**Don't use for:** copy-edit, one-off styling tweaks, or "what color should this be" questions. Those are `de-craft` territory.
+**Don't use for:** copy-edit, one-off styling tweaks, or "what color should this be" questions. Handle those directly.
 
 ## The Pipeline
 
@@ -172,7 +171,7 @@ GALLERY: {gallery_path}
 WORKSPACE:
 {workspace_summary}
 
-The mockup MUST use tokens and component conventions from {design_system_path}. Hand off components as:
+The mockup builds its stylesheet from the tokens in {design_system_path} and follows its component conventions. Hand off components as:
 Component: {{ExistingWrapper}} (existing)
 Base: {{path from discovery}}
 Customization: {{specific props/slots only}}
@@ -218,8 +217,8 @@ Then offer the next step via `clarify`:
 |---|---|
 | Open the mockup (`mockup.html`) | Always |
 | Iterate on the spec (re-dispatch principal with adjustments) | When spec exists but isn't quite right |
-| Run a deeper iteration (more options, refined states) | When principal's confidence is Medium/Low |
-| Hand off to engineering (write a plan with `de-plan`) | When spec is final |
+| Run another round (new variations or changes, written as `mockup-round-N.html`) | When the user wants to keep exploring |
+| Hand off to engineering (write an implementation plan) | When spec is final |
 
 ## Inputs the skill reads from the workspace
 
@@ -237,7 +236,7 @@ Then offer the next step via `clarify`:
 3. **Dispatching both agents in parallel** — they're sequential. The principal needs the researcher's output. Don't `delegate_task(tasks=[researcher, principal])` — that's wrong.
 4. **Blocking on research failure** — if the researcher can't fetch web/MCP, proceed with what you have. The principal is still useful from DESIGN.md + workspace context alone.
 5. **Asking more than one context question** — if `DESIGN-CONTEXT.md` is missing, ask **one** question (industry/competitors/differentiators). Don't gate the pipeline on perfect context.
-6. **Treating the mockup as production code** — the HTML is a concept sketch, not implementation. Engineering should plan with `de-plan` after the spec is approved; the mockup informs the plan, it doesn't replace it.
+6. **Treating the mockup as production code** — the HTML is a concept sketch, not implementation. Engineering should write an implementation plan after the spec is approved; the mockup informs the plan, it doesn't replace it.
 
 ## Verification Checklist
 
@@ -248,7 +247,8 @@ Then offer the next step via `clarify`:
 - [ ] Auto-continued to principal after research (no approval pause)
 - [ ] Principal received the researcher's full output as context
 - [ ] Principal output references discovered component names, not invented ones
-- [ ] Mockup uses design tokens from DESIGN.md (no hardcoded hex colors)
+- [ ] Mockup's stylesheet is built from DESIGN.md or the discovered theme (inferred values marked)
+- [ ] Principal went wide (eight or more variations, each with its basis and role) and reported its mockup check
 - [ ] All states enumerated (empty, loading, error, success, edge cases)
 - [ ] Design Confidence declared with reason
 - [ ] User was offered the mockup + spec + next-step menu
@@ -267,12 +267,11 @@ Recommend the user add `.design-output/` to `.gitignore` for design exploration 
 
 | File | Purpose |
 |---|---|
-| `references/personas/design-researcher.md` | Canonical persona prompt (de-workspace original, lightly tightened) |
-| `references/personas/design-principal.md` | Canonical persona prompt (lightly tightened) |
-| `references/personas/de-design-researcher.md` | Cursor `~/.cursor/agents/` variant |
-| `references/personas/de-design-principal.md` | Cursor `~/.cursor/agents/` variant |
-| `references/assets/gallery-template.html` | Base HTML for the researcher's gallery output |
-| `references/templates/DESIGN-CONTEXT.md` | Optional product context file (copy to repo root, fill in) |
+| `personas/design-researcher.md` | Canonical researcher persona |
+| `personas/design-principal.md` | Canonical principal persona |
+| `platforms/codex/agents/*.toml` | Codex custom-agent adapters that load the personas |
+| `assets/gallery-template.html` | Base HTML for the researcher's gallery output |
+| `templates/DESIGN-CONTEXT.md` | Optional product context file (copy to repo root, fill in) |
 
 ## What This Skill Does NOT Do (anti-bloat rules)
 
@@ -280,10 +279,3 @@ Recommend the user add `.design-output/` to `.gitignore` for design exploration 
 - **Add conditional logic** — no "if Low confidence, stop" branching. The principal's persona handles degradation gracefully.
 - **Replace standalone invocation** — `@design-researcher` and `@design-principal` still work independently. This skill is for when you want both in sequence.
 - **Re-explain persona instructions in the prompt** — see Pitfall #2.
-
-## Related Skills
-
-- **`de-craft`** — UI craft standards and motion patterns; useful as a reference for the principal when refining micro-interactions
-- **`de-ideate`** — generates ranked ideas before deep brainstorming; use when you don't have a feature question yet
-- **`de-brainstorm`** — pins down requirements once an idea is chosen; precedes `design-duo` if scope is unclear
-- **`de-plan`** — converts the design spec into an implementation plan for engineering

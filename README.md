@@ -126,7 +126,7 @@ Add `.design-output/` to `.gitignore` for exploration that shouldn't ship.
 
 - **design-principal** also works standalone (no research → confidence capped at Medium). Invoke `/design-researcher` or `/design-principal` directly when you only want one stage.
 - **External research can fail.** If MCP and web search both fail, the orchestrator continues with design-system-only grounding and caps the principal's confidence at Medium.
-- **The mockup is a concept sketch**, not production code. After the spec is approved, run `de-plan` or your planning tool to break it into engineering tickets.
+- **The mockup is a concept sketch**, not production code. After the spec is approved, use your planning tool to break it into engineering tickets.
 
 ## Attribution
 
