@@ -4,7 +4,7 @@ description: "Two-agent design pipeline. Runs design-researcher (competitive UI/
 version: 1.0.0
 author: JulioGarcia (design-duo orchestrator for the migrated design-researcher + design-principal personas)
 license: MIT
-platforms: [hermes, codex, linux, macos, windows]
+platforms: [hermes, codex, claude-code, cursor, linux, macos, windows]
 metadata:
     hermes:
       tags: [design, ux, ui, research, mockups, design-system, competitive-analysis]
@@ -63,6 +63,7 @@ The canonical personas are in `personas/`; always read the installed copy before
 | Hermes | `~/.hermes/skills/design-duo` | `delegate_task` with the relevant persona as context |
 | Codex | `${CODEX_HOME:-~/.codex}/skills/design-duo` | Invoke the matching custom agent: `design-researcher`, then `design-principal` |
 | Claude Code | `~/.claude/skills/design-duo` | Dispatch via the Agent tool with `subagent_type: design-researcher`, then `subagent_type: design-principal` (installed in `~/.claude/agents/`). Pass topic + workspace summary as the prompt; the subagent already carries the persona. |
+| Cursor | `~/.cursor/skills/design-duo` | Dispatch the `design-researcher` subagent, then `design-principal` (installed in `~/.cursor/agents/`). Pass topic + workspace summary as the prompt; the subagent already carries the persona. |
 
 Pass the researcher’s complete findings and gallery path to the principal. On Codex, the custom-agent adapters load their canonical persona from this same installed directory. Do not dispatch both roles in parallel.
 

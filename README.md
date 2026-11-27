@@ -3,7 +3,7 @@ name: design-duo
 description: "Two-agent design pipeline. design-researcher gathers competitive UI/UX patterns; design-principal synthesizes research into engineering-ready specs and self-contained HTML mockups. Both agents discover the host project's design system at runtime — no per-project editing required."
 source: original
 platforms: [hermes, codex, claude-code]
-install: "./install.sh (Hermes) | ./install-codex.sh (Codex) | ./install-claude.sh (Claude Code)"
+install: "./install-hermes.sh (Hermes) | ./install-codex.sh (Codex) | ./install-claude.sh (Claude Code) | ./install-cursor.sh (Cursor)"
 ---
 
 # Agent Design Duo
@@ -43,7 +43,7 @@ Both agents discover `DESIGN.md`, the component library, and product context fro
 Hermes:
 
 ```bash
-./install.sh
+./install-hermes.sh
 ```
 
 Codex:
@@ -62,6 +62,14 @@ Claude Code:
 
 The Claude Code installer deploys the skill to `~/.claude/skills/design-duo/` and installs the `design-researcher` and `design-principal` subagents in `~/.claude/agents/`. The canonical personas double as the agent definitions, so no adapters are needed.
 
+Cursor:
+
+```bash
+./install-cursor.sh
+```
+
+The Cursor installer deploys the skill to `~/.cursor/skills/design-duo/` and installs the `design-researcher` and `design-principal` subagents in `~/.cursor/agents/`. Like Claude Code, it uses the canonical personas directly.
+
 ## Use
 
 In Hermes:
@@ -72,7 +80,7 @@ In Hermes:
 
 In Codex, invoke the `design-duo` skill with your question. It dispatches the two installed custom agents sequentially.
 
-In Claude Code, run `/design-duo <your feature or pattern question>` (same as Hermes). The orchestrator dispatches the two installed subagents sequentially. You can also invoke either subagent directly by asking for `design-researcher` or `design-principal`.
+In Claude Code or Cursor, run `/design-duo <your feature or pattern question>` (same as Hermes). The orchestrator dispatches the two installed subagents sequentially. You can also invoke either subagent directly by asking for `design-researcher` or `design-principal`.
 
 Examples:
 - `/design-duo account type selection patterns`
@@ -87,15 +95,16 @@ The orchestrator captures your topic (or asks for one), discovers your workspace
 design-duo/
 ├── SKILL.md                       # orchestrator
 ├── personas/
-│   ├── design-researcher.md       # canonical (no de- prefix — design-duo is original)
+│   ├── design-researcher.md       # canonical persona
 │   └── design-principal.md
 ├── templates/
 │   └── DESIGN-CONTEXT.md          # optional product context file
 ├── assets/
 │   └── gallery-template.html      # visual reference gallery base
-├── install.sh                     # deploys to Hermes runtime
+├── install-hermes.sh              # deploys to Hermes runtime
 ├── install-codex.sh               # deploys the skill and Codex agent adapters
 ├── install-claude.sh              # deploys the skill and Claude Code subagents
+├── install-cursor.sh              # deploys the skill and Cursor subagents
 ├── platforms/codex/agents/        # Codex custom-agent TOML adapters
 └── README.md                      # this file
 ```

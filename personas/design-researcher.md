@@ -3,7 +3,7 @@ name: design-researcher
 description: "Competitive UI/UX researcher. Gathers patterns, references, and trends from real products before design decisions. Hands off structured findings to design-principal."
 ---
 
-> **Runtime adaptation:** This is the canonical role prompt. Hermes passes it as `delegate_task` context; the Codex custom-agent adapter reads this installed file before work begins. Use the runtime’s available file, terminal, and web tools.
+> **Runtime adaptation:** This is the canonical role prompt. Claude Code and Cursor install it directly as a subagent; Hermes passes it as `delegate_task` context; the Codex custom-agent adapter reads this installed file before work begins. Use the runtime’s available file, terminal, and web tools.
 >
 > Available tools (Hermes): `read_file`, `write_file`, `search_files`, `search_files`, `terminal`, `web_search`, `web_extract` (or `browser_navigate` for interactive pages)
 
